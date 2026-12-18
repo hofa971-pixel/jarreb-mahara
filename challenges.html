@@ -20,6 +20,8 @@
     <footer class="footer"><span>جرّب مهارة — تعلّم بالممارسة واكتشف ما يناسبك.</span><span>تحديات بمستوى متوسط ومتقدم</span></footer>
   </main>
   <script src="challenge-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="supabase-config.js"></script>
   <script>
     const colors={ai:'#3ef2c4',cyber:'#52d9ff',tech:'#72baff',social:'#56e7ce',media:'#ffb66d',design:'#c69aff',languages:'#77e4f4'},teamIds=new Set(['ai-career-map','volunteer-dashboard','event-checkin','community-impact','volunteer-onboarding','community-workshop','content-series','impact-story','podcast-episode','volunteer-ux','design-system','localize-service']),fields=[...new Set(window.JARREB_CHALLENGES.map(item=>item.field))];
     function readRecord(item){try{return JSON.parse(localStorage.getItem('jarreb-challenge-'+item.id)||'{}')}catch{return {}}}
@@ -37,5 +39,6 @@
     const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('#challenge-grid .card')],empty=document.getElementById('empty');filters.forEach(button=>{const label=button.textContent.trim(),count=button.dataset.filter==='all'?window.JARREB_CHALLENGES.length:button.dataset.filter==='team'?teamIds.size:window.JARREB_CHALLENGES.filter(item=>item.field===button.dataset.filter).length;button.textContent=`${label} (${count})`});
     function applyFilter(filter){const selected=filters.find(button=>button.dataset.filter===filter)||filters[0];filters.forEach(item=>item.classList.toggle('active',item===selected));let shown=0;cards.forEach(card=>{const visible=selected.dataset.filter==='all'||(selected.dataset.filter==='team'?teamIds.has(card.dataset.id):card.dataset.domain===selected.dataset.filter);card.hidden=!visible;if(visible)shown++});empty.style.display=shown?'none':'block'}filters.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.filter)));applyFilter(new URLSearchParams(location.search).get('field')||'all');
   </script>
+  <script src="auth-ui.js"></script>
 </body>
 </html>
