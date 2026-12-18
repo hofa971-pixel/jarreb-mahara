@@ -20,7 +20,7 @@
     <footer class="footer"><span>جرّب مهارة — تعلّم بالممارسة واكتشف ما يناسبك.</span><span>تحديات بمستوى متوسط ومتقدم</span></footer>
   </main>
   <script src="challenge-data.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" crossorigin="anonymous"></script>
   <script src="supabase-config.js"></script>
   <script>
     const colors={ai:'#3ef2c4',cyber:'#52d9ff',tech:'#72baff',social:'#56e7ce',media:'#ffb66d',design:'#c69aff',languages:'#77e4f4'},teamIds=new Set(['ai-career-map','volunteer-dashboard','event-checkin','community-impact','volunteer-onboarding','community-workshop','content-series','impact-story','podcast-episode','volunteer-ux','design-system','localize-service']),fields=[...new Set(window.JARREB_CHALLENGES.map(item=>item.field))];
